@@ -68,3 +68,5 @@ For example, our `sample-device` above would send:
 devices/sample-device/temperature/temperature → 12.07
 devices/sample-device/humidity/humidity → 79
 ```
+
+* `devices/#deviceId#/#nodeId#/#property#/set`: the device can subscribe to this topic if the property is *settable* from the controller, in case of actuators. 
