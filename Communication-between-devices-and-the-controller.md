@@ -6,7 +6,7 @@ Homie uses MQTT as network protocol. To efficiently parse messages, it defines a
 
 ### Device properties
 
-* `devices/#deviceId#/$deviceProperty`: each property starting with a `$` is related to the device. There are several device related properties:
+* `devices/#deviceId#/$#deviceProperty#`: each property starting with a `$` is related to the device. There are several device related properties:
 
 <table>
   <tr>
