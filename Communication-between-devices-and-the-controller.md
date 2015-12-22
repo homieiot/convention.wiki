@@ -1,12 +1,14 @@
 ## Communication between devices and the controller
 
-Homie uses MQTT as network protocol. To efficiently parse messages, it defines a few rules related to topic names.
+Homie devices communicate through MQTT. The MQTT broker listens on port **35589**.
 
-* `devices/#deviceId#`: this is the base topic name. Each device must have a unique device ID. This ID is conventionally composed of lowercase letters from `a` to `z`, or/and numbers from `0` to `9`, or/and it may contain `-`, but neither at the beginning, nor at the end.
+To efficiently parse messages, Homie defines a few rules related to topic names.
+
+* `devices/#deviceId#`: this is the base topic name. Each device must have a unique device ID. This ID MAY be composed of lowercase letters from `a` to `z`, numbers from `0` to `9`, and it MAY contain `-`, but MUST NOT start or end with a `-`.
 
 ### Device properties
 
-* `devices/#deviceId#/$#deviceProperty#`: each property starting with a `$` is related to the device. There are several device related properties:
+* `devices/#deviceId#/$#deviceProperty#`: a property starting with a `$` at the third level of the path is related to the device. The property MUST be one of these:
 
 <table>
   <tr>
@@ -60,7 +62,7 @@ At this point, it would know there is an OTA update available, since `$ota` is d
 
 ### Node properties
 
-* `devices/#deviceId#/#nodeId#/#property#`: `nodeId` is the ID of the node, as defined in the `$nodes` device property. `property` is the proporty of the node that is getting updated. You can see all properties by node type at [Types of nodes](https://github.com/marvinroger/homie/wiki/Types-of-nodes).
+* `devices/#deviceId#/#nodeId#/#property#`: `nodeId` is the ID of the node, as defined in the `$nodes` device property. `property` is the property of the node that is getting updated. You can see all properties by node type at [Types of nodes](https://github.com/marvinroger/homie/wiki/Types-of-nodes).
 
 For example, our `sample-device` above would send:
 
@@ -70,3 +72,5 @@ devices/sample-device/humidity/humidity → 79
 ```
 
 * `devices/#deviceId#/#nodeId#/#property#/set`: the device can subscribe to this topic if the property is *settable* from the controller, in case of actuators. 
+
+Any other topic is considered invalid.
