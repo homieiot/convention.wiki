@@ -1,3 +1,0 @@
-# Types of nodes
-
-Soon.
